@@ -1,0 +1,26 @@
+{% extends "blog/base.html" %}
+
+{% block title %}文章归档 - 我的博客{% endblock %}
+
+{% block content %}
+<div class="archives-list-page">
+    <h1 class="mb-6">文章归档</h1>
+    
+    {% if archives %}
+    <div class="archives-container">
+        {% for archive in archives %}
+        <div class="archive-item mb-4 p-4 bg-white rounded shadow-sm">
+            <a href="{% url 'blog:post_archive' archive.year archive.month %}" class="text-decoration-none">
+                <h3 class="h5 text-primary">{{ archive.year }}年{{ archive.month }}月</h3>
+                <p class="text-muted">共 {{ archive.post_count }} 篇文章</p>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        暂无归档文章。
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

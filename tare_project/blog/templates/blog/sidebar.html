@@ -1,0 +1,95 @@
+<!-- 侧边栏内容 -->
+<div class="sidebar">
+    <!-- 搜索框 -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">搜索</h5>
+            <form method="get" action="{% url 'blog:post_search' %}">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control" placeholder="搜索文章..." aria-label="Search">
+                    <button class="btn btn-outline-secondary" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 分类列表 -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">分类</h5>
+            <ul class="list-unstyled">
+                {% for category in categories %}
+                <li class="mb-2">
+                    <a href="{% url 'blog:category_detail' category.slug %}" class="text-decoration-none d-flex justify-content-between align-items-center">
+                        <span>{{ category.name }}</span>
+                        <span class="badge bg-secondary">{{ category.post_count }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    
+    <!-- 标签云 -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">标签</h5>
+            <div class="tags-cloud">
+                {% for tag in tags %}
+                <a href="{% url 'blog:tag_detail' tag.slug %}" class="badge bg-light text-dark m-1">
+                    {{ tag.name }} ({{ tag.post_count }})
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- 热门文章 -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">热门文章</h5>
+            <ul class="list-unstyled">
+                {% for post in popular_posts %}
+                <li class="mb-3">
+                    <a href="{% url 'blog:post_detail' post.published_date.year post.published_date.month post.published_date.day post.slug %}" class="text-decoration-none">
+                        <div class="d-flex">
+                            {% if post.cover_image %}
+                            <div class="flex-shrink-0 me-3" style="width: 80px; height: 60px; overflow: hidden;">
+                                <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="w-100 h-100 object-cover">
+                            </div>
+                            {% endif %}
+                            <div>
+                                <h6 class="text-dark mb-1" style="font-size: 14px; line-height: 1.4;">{{ post.title }}</h6>
+                                <small class="text-muted">{{ post.published_date|date:"Y-m-d" }}</small>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    
+    <!-- 归档链接 -->
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title mb-3">归档</h5>
+            <ul class="list-unstyled">
+                <li class="mb-2">
+                    <a href="#" class="text-decoration-none">2024年7月</a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" class="text-decoration-none">2024年6月</a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" class="text-decoration-none">2024年5月</a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" class="text-decoration-none">查看更多...</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
